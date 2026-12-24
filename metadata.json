@@ -1,0 +1,6 @@
+{
+  "name": "MINDMATE – Smart Student Support",
+  "description": "A luxury AI-powered student support platform uniting an academic learning studio, study planner, focus zone, progress analytics, programming roadmaps, and wellbeing tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

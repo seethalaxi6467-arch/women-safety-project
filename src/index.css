@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-midnight: #06080f;
+  --color-midnight-soft: #090d19;
+  --color-navy: #0e162b;
+  --color-navy-elevated: #131d38;
+  --color-gold: #d4af6a;
+  --color-gold-light: #e7cca0;
+  --color-gold-deep: #a98643;
+  --color-ivory: #f4f1ea;
+  --color-ivory-muted: #b5b2a8;
+  --color-slate-line: rgba(212, 175, 106, 0.16);
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #06080f;
+  --bg-surface: rgba(14, 22, 43, 0.56);
+  --border-gold: rgba(212, 175, 106, 0.18);
+  --border-subtle: rgba(244, 241, 234, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #06080f;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #06080f;
+  color: #f4f1ea;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luxury glass surface (single elevation depth) */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 25, 51, 0.72) 0%,
+    rgba(9, 13, 25, 0.68) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 175, 106, 0.14);
+}
+
+.glass-panel-hover {
+  transition:
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(212, 175, 106, 0.38);
+  transform: translateY(-2px);
+}
+
+/* Fine champagne gold hairline divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 106, 0.28) 50%,
+    transparent 100%
+  );
+}
+
+/* Subtle gold headline shimmer gradient */
+.text-champagne {
+  background: linear-gradient(120deg, #f2dfc0 0%, #d4af6a 52%, #b9934c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scroll reveal animation (compositor only: transform + opacity) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 750ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 750ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle ambient background motion */
+@keyframes ambientFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.02);
+  }
+}
+
+@keyframes gentleDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0);
+    opacity: 0.65;
+  }
+}
+
+.animate-ambient-float {
+  animation: ambientFloat 9s ease-in-out infinite;
+}
+
+.animate-gentle-drift {
+  animation: gentleDrift 16s ease-in-out infinite;
+}
+
+/* Custom hairline scrollbars inside panels */
+.subtle-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.subtle-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.subtle-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 106, 0.25);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-ambient-float,
+  .animate-gentle-drift {
+    animation: none !important;
+  }
+}
